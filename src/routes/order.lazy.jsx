@@ -31,7 +31,11 @@ const intl = new Intl.NumberFormat("en-Ghana", {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        cart,
+        cart: cart.map((item) => ({
+          pizza: { id: item.pizza.id },
+          size: item.size,
+          quantity: 1,
+        })),
       }),
     });
 
